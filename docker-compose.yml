@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  sequencer:
+    build:
+      context: ./sequence                 
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  client1:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    environment:
+      - CLIENT_ID=client1
+      - SEQUENCER_URL=ws://sequencer:8080/ws
+    depends_on:
+      - sequencer
+    networks:
+      - app-network
+
+  client2:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    environment:
+      - CLIENT_ID=client2
+      - SEQUENCER_URL=ws://sequencer:8080/ws
+    depends_on:
+      - sequencer
+    networks:
+      - app-network
+
+  client3:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    environment:
+      - CLIENT_ID=client3
+      - SEQUENCER_URL=ws://sequencer:8080/ws
+    depends_on:
+      - sequencer
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
